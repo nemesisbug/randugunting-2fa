@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>2FA Code Generator — randugunting.my.id</title>
+<meta name="description" content="Generate a 6-digit authenticator (TOTP) code locally in your browser. Your secret is never uploaded or stored.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236d5cff'/%3E%3Ctext x='50' y='66' font-size='44' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3E2F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<main class="card">
+  <p class="eyebrow">randugunting.my.id</p>
+  <h1>2FA Code Generator</h1>
+  <p class="lede">Paste your authenticator secret to get the current 6-digit code.
+  Everything is calculated <strong>locally in your browser</strong> — the secret is never uploaded or stored.</p>
+
+  <label for="secret-input">Secret, otpauth link, or full account line</label>
+  <textarea id="secret-input" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false"
+    placeholder="e.g. JBSWY3DPEHPK3PXP  —  or  email----password----SECRET"></textarea>
+  <p class="hint">An account line works too: only the secret at the end is used, the email and password are ignored.</p>
+
+  <div class="code-box">
+    <button id="code" class="code placeholder" type="button" title="Tap to copy">------</button>
+    <div class="countdown-row">
+      <div class="bar-track"><div id="countdown-bar" class="bar"></div></div>
+      <span id="countdown" class="countdown"></span>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button id="copy-btn" class="primary" type="button" disabled>Copy code</button>
+    <button id="clear-btn" class="ghost" type="button">Clear</button>
+  </div>
+
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+
+  <section class="notes">
+    <h2>How to use</h2>
+    <ol>
+      <li>When a site asks for a verification method, choose <strong>Authenticator app</strong> (the 6-digit field).</li>
+      <li>Do <strong>not</strong> choose “Use a backup code” — the secret is not a backup code.</li>
+      <li>If fewer than 5 seconds remain, wait for the next code before submitting.</li>
+    </ol>
+    <p class="warning">Keep your secret private. Anyone who has it can generate your codes.
+    Browser extensions can read this page, so only use a browser you trust.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
